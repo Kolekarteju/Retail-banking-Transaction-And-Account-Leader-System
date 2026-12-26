@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Audit Logs | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fc;
+            color: #243b53;
+        }
+
+        .navbar {
+            background: #103b70;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #103b70;
+            font-size: 27px;
+        }
+
+        .back-btn {
+            background: #145da0;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #0b3d70;
+        }
+
+        .info-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .info-card h3 {
+            color: #145da0;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        .table-card h2 {
+            color: #103b70;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            background: #145da0;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5edf5;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        tbody tr:hover {
+            background: #f0f6fd;
+        }
+
+        .log-id {
+            font-weight: bold;
+            color: #145da0;
+        }
+
+        .action {
+            display: inline-block;
+            background: #e8f2ff;
+            color: #145da0;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Retail Banking | Admin Panel</h2>
+        <span>Audit Management</span>
+    </nav>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Audit Logs</h1>
+
+            <a href="{% url 'admin_dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="info-card">
+            <h3>System Audit Records</h3>
+            <p>
+                Monitor user activities, transaction-related actions
+                and important system events through audit records.
+            </p>
+        </div>
+
+        <div class="table-card">
+
+            <h2>Audit Log Details</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Log ID</th>
+                        <th>User ID</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>Transaction ID</th>
+                        <th>Action</th>
+                        <th>Logged At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in audit_details %}
+                    <tr>
+                        <td class="log-id">{{ log.log_id }}</td>
+                        <td>{{ log.user_id.user_id }}</td>
+                        <td>{{ log.user_id.full_name }}</td>
+                        <td>{{ log.user_id.email }}</td>
+                        <td>{{ log.trans_id }}</td>
+                        <td>
+                            <span class="action">{{ log.action }}</span>
+                        </td>
+                        <td>{{ log.logged_at }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No audit logs found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Retail Banking System. All rights reserved.
+    </footer>
+
+</body>
+</html>

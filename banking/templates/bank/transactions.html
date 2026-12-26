@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #123c69;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th {
+            background: #eaf2fb;
+            color: #123c69;
+            text-align: left;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e6ebf2;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8fafd;
+        }
+
+        .status {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .view {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .view:hover {
+            background: #0e4e83;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #77869a;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Transaction Management</h1>
+    </header>
+
+    <div class="container">
+
+        <a class="back" href="{% url 'bank_dashboard' %}">
+            ← Back to Dashboard
+        </a>
+
+        <div class="card">
+
+            <h2>All Transactions</h2>
+
+            {% if transaction_details %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>From Account</th>
+                        <th>To Account</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for trans in transaction_details %}
+
+                    <tr>
+
+                        <td>{{ trans.transaction_id }}</td>
+
+                        <td>{{ trans.from_account_id.account_number }}</td>
+
+                        <td>{{ trans.to_account_id.account_number }}</td>
+
+                        <td>{{ trans.trans_type }}</td>
+
+                        <td>₹{{ trans.amount }}</td>
+
+                        <td class="status">{{ trans.status }}</td>
+
+                        <td>{{ trans.description }}</td>
+
+                        <td>{{ trans.trans_date|date:"d-m-Y H:i" }}</td>
+
+                        <td>
+                            <a class="view" href="{% url 'bank_transaction_detail' trans.transaction_id %}">
+                                View Details
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <p class="empty">No transactions found.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

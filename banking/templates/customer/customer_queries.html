@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Queries | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #263449;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #123b70;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2465ad;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #123b70;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #2465ad;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #123b70, #2874c6);
+            color: white;
+            padding: 28px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #e3efff;
+            font-size: 15px;
+        }
+
+        .content-card {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(20, 50, 90, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .content-card h3 {
+            color: #123b70;
+            font-size: 21px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34445c;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            color: #263449;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2874c6;
+            box-shadow: 0 0 0 3px rgba(40, 116, 198, 0.12);
+        }
+
+        .submit-btn {
+            background: #123b70;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #2465ad;
+        }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            background: #e8f1ff;
+            color: #123b70;
+            border: 1px solid #c9dcf7;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #123b70;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+            color: #34445c;
+        }
+
+        tr:hover td {
+            background: #f4f8ff;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e5efff;
+            color: #123b70;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: #f1f6fd;
+            padding: 25px;
+            border-radius: 9px;
+            text-align: center;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>Retail Banking</h2>
+
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+
+        <a href="{% url 'my_account' %}">My Account</a>
+
+        <a href="{% url 'transfer_money' %}">Transfer Money</a>
+
+        <a href="{% url 'transaction_history' %}">
+            Transaction History
+        </a>
+
+        <a href="{% url 'account_ledger' %}">Account Ledger</a>
+
+        <a href="{% url 'customer_queries' %}" class="active">
+            Customer Queries
+        </a>
+
+        <a href="{% url 'customer_profile' %}">My Profile</a>
+
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>Customer Queries</h1>
+
+            <a href="{% url 'customer_dashboard' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="intro">
+
+            <h2>Customer Support Center</h2>
+
+            <p>
+                Submit your transaction-related questions and
+                track the status of your previous queries.
+            </p>
+
+        </div>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- SUBMIT NEW QUERY -->
+        <div class="content-card">
+
+            <h3>Submit a New Query</h3>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Select Transaction</label>
+
+                    <select name="trans_id" required>
+
+                        <option value="">Select Transaction</option>
+
+                        {% for trans in customer_transactions %}
+
+                            <option value="{{ trans.transaction_id }}">
+                                Transaction {{ trans.transaction_id }}
+                                - ₹{{ trans.amount }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Query Subject</label>
+
+                    <input
+                        type="text"
+                        name="subject"
+                        maxlength="255"
+                        placeholder="Enter your query subject"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Submit Query
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- PREVIOUS QUERIES -->
+        <div class="content-card">
+
+            <h3>My Previous Queries</h3>
+
+            {% if query_details %}
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Query ID</th>
+                                <th>Transaction ID</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for query in query_details %}
+
+                                <tr>
+
+                                    <td>{{ query.query_id }}</td>
+
+                                    <td>{{ query.trans_id }}</td>
+
+                                    <td>{{ query.subject }}</td>
+
+                                    <td>
+                                        <span class="status">
+                                            {{ query.status }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    <h3>No Queries Submitted Yet</h3>
+
+                    <p>
+                        Your submitted customer queries will appear here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Ledger | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #263449;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #123b70;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2465ad;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #123b70;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #2465ad;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #123b70, #2874c6);
+            color: white;
+            padding: 28px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #e3efff;
+            font-size: 15px;
+        }
+
+        .ledger-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(20, 50, 90, 0.08);
+        }
+
+        .ledger-card h3 {
+            color: #123b70;
+            font-size: 21px;
+            margin-bottom: 22px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #123b70;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+            color: #34445c;
+        }
+
+        tr:hover td {
+            background: #f4f8ff;
+        }
+
+        .amount {
+            color: #167447;
+            font-weight: bold;
+        }
+
+        .balance {
+            color: #123b70;
+            font-weight: bold;
+        }
+
+        .entry-type {
+            display: inline-block;
+            background: #e5efff;
+            color: #123b70;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: #f1f6fd;
+            padding: 30px;
+            border-radius: 9px;
+            text-align: center;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .ledger-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>Retail Banking</h2>
+
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+
+        <a href="{% url 'my_account' %}">My Account</a>
+
+        <a href="{% url 'transfer_money' %}">Transfer Money</a>
+
+        <a href="{% url 'transaction_history' %}">
+            Transaction History
+        </a>
+
+        <a href="{% url 'account_ledger' %}" class="active">
+            Account Ledger
+        </a>
+
+        <a href="{% url 'customer_queries' %}">
+            Customer Queries
+        </a>
+
+        <a href="{% url 'customer_profile' %}">My Profile</a>
+
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>Account Ledger</h1>
+
+            <a href="{% url 'customer_dashboard' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="intro">
+
+            <h2>Your Account Ledger</h2>
+
+            <p>
+                View your account entries, transaction amounts
+                and updated balances.
+            </p>
+
+        </div>
+
+
+        <div class="ledger-card">
+
+            <h3>Ledger Records</h3>
+
+
+            {% if ledger_details %}
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ledger ID</th>
+                                <th>Transaction ID</th>
+                                <th>Account Number</th>
+                                <th>Entry Type</th>
+                                <th>Amount</th>
+                                <th>Balance After</th>
+                                <th>Entry Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for entry in ledger_details %}
+
+                                <tr>
+
+                                    <td>{{ entry.ledger_id }}</td>
+
+                                    <td>
+                                        {{ entry.transaction_id.transaction_id }}
+                                    </td>
+
+                                    <td>
+                                        {{ entry.account_id.account_number }}
+                                    </td>
+
+                                    <td>
+                                        <span class="entry-type">
+                                            {{ entry.entry_type }}
+                                        </span>
+                                    </td>
+
+                                    <td class="amount">
+                                        ₹{{ entry.amount }}
+                                    </td>
+
+                                    <td class="balance">
+                                        ₹{{ entry.balance_after }}
+                                    </td>
+
+                                    <td>
+                                        {{ entry.entry_date|date:"d-m-Y H:i" }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    <h3>No Ledger Entries Found</h3>
+
+                    <p>
+                        Your account ledger records will appear here
+                        when entries are available.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

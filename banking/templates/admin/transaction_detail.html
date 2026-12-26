@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #172554;
+        }
+
+        p {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Transaction Details</h2>
+
+        <p>
+            <strong>Transaction ID:</strong>
+            {{ transaction.transaction_id }}
+        </p>
+
+        <p>
+            <strong>From Account:</strong>
+            {{ transaction.from_account_id.account_number }}
+        </p>
+
+        <p>
+            <strong>To Account:</strong>
+            {{ transaction.to_account_id.account_number }}
+        </p>
+
+        <p>
+            <strong>Transaction Type:</strong>
+            {{ transaction.trans_type }}
+        </p>
+
+        <p>
+            <strong>Amount:</strong>
+            {{ transaction.amount }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ transaction.status }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ transaction.description|default:"No description" }}
+        </p>
+
+        <p>
+            <strong>Transaction Date:</strong>
+            {{ transaction.trans_date }}
+        </p>
+
+        <p>
+            <a href="{% url 'admin_transactions' %}">
+                Back to Transactions
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>

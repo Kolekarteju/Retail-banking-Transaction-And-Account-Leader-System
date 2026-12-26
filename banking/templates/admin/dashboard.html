@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .card h3 {
+            color: #172554;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #dc2626;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Admin Dashboard</h2>
+        <a class="logout" href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <div class="container">
+
+        <h2>Welcome, Admin</h2>
+        <p>Manage and monitor the complete banking system.</p>
+
+        <div class="cards">
+
+            <!-- 1. User Management -->
+            <div class="card">
+                <h3>User Management</h3>
+                <p>View and manage registered users.</p>
+                <a href="{% url 'admin_users' %}">View Users</a>
+            </div>
+
+            <!-- 2. Account Type Management -->
+            <div class="card">
+                <h3>Account Type Management</h3>
+                <p>Manage different bank account types.</p>
+                <a href="{% url 'admin_account_types' %}">View Account Types</a>
+            </div>
+
+            <!-- 3. Account Management -->
+            <div class="card">
+                <h3>Account Management</h3>
+                <p>View and manage customer accounts.</p>
+                <a href="{% url 'admin_accounts' %}">View Accounts</a>
+            </div>
+
+            <!-- 4. Transaction Management -->
+            <div class="card">
+                <h3>Transaction Management</h3>
+                <p>Monitor all banking transactions.</p>
+                <a href="{% url 'admin_transactions' %}">View Transactions</a>
+            </div>
+
+            <!-- 5. Ledger Management -->
+            <div class="card">
+                <h3>Ledger Management</h3>
+                <p>View all account ledger entries.</p>
+                <a href="{% url 'admin_ledger' %}">View Ledger</a>
+            </div>
+
+            <!-- 6. Audit Logs -->
+            <div class="card">
+                <h3>Audit Logs</h3>
+                <p>Monitor activities performed in the system.</p>
+                <a href="{% url 'admin_audit_logs' %}">View Audit Logs</a>
+            </div>
+
+            <!-- 7. Customer Queries -->
+            <div class="card">
+                <h3>Customer Queries</h3>
+                <p>Review customer queries and their status.</p>
+                <a href="{% url 'admin_customer_queries' %}">View Queries</a>
+            </div>
+
+            <!-- 8. System Settings -->
+            <div class="card">
+                <h3>System Settings</h3>
+                <p>View and manage system configurations.</p>
+                <a href="{% url 'admin_system_settings' %}">View Settings</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #263449;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #123b70;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2465ad;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #123b70;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #2465ad;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #123b70, #2874c6);
+            color: white;
+            padding: 28px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        .intro p {
+            color: #e3efff;
+            font-size: 15px;
+        }
+
+        .section-title {
+            color: #123b70;
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .account-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20, 50, 90, 0.08);
+            border-left: 5px solid #2874c6;
+        }
+
+        .account-card h3 {
+            color: #123b70;
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        .detail {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            display: block;
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            color: #263449;
+            font-size: 16px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .balance {
+            color: #167447;
+            font-size: 22px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: #e1f5e9;
+            color: #167447;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: #718096;
+            box-shadow: 0 4px 15px rgba(20, 50, 90, 0.06);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Retail Banking</h2>
+
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+        <a href="{% url 'my_account' %}" class="active">My Account</a>
+        <a href="{% url 'transfer_money' %}">Transfer Money</a>
+        <a href="{% url 'transaction_history' %}">Transaction History</a>
+        <a href="{% url 'account_ledger' %}">Account Ledger</a>
+        <a href="{% url 'customer_queries' %}">Customer Queries</a>
+        <a href="{% url 'customer_profile' %}">My Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>My Account</h1>
+
+            <a href="{% url 'customer_dashboard' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="intro">
+            <h2>My Account Details</h2>
+            <p>View your bank account information and current balance.</p>
+        </div>
+
+        <h2 class="section-title">Account Information</h2>
+
+        {% if account_details %}
+
+            <div class="account-grid">
+
+                {% for account in account_details %}
+
+                    <div class="account-card">
+
+                        <h3>Bank Account</h3>
+
+                        <div class="detail">
+                            <span class="detail-label">Account ID</span>
+                            <span class="detail-value">
+                                {{ account.account_id }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Customer ID</span>
+                            <span class="detail-value">
+                                {{ account.customer_id }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Account Type</span>
+                            <span class="detail-value">
+                                {{ account.type_id.type_name }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Account Number</span>
+                            <span class="detail-value">
+                                {{ account.account_number }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Available Balance</span>
+                            <span class="detail-value balance">
+                                ₹{{ account.balance }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Account Status</span>
+                            <span class="status">
+                                {{ account.status }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+                <h3>No Account Details Found</h3>
+                <p>Your bank account information is not available currently.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

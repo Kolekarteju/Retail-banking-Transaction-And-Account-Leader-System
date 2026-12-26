@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Account</title>
+</head>
+<body>
+
+    <h1>My Account Details</h1>
+
+    <a href="{% url 'customer_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+    <hr>
+
+    {% if account_details %}
+
+        {% for account in account_details %}
+
+            <h2>Account Information</h2>
+
+            <p>Account ID: {{ account.account_id }}</p>
+
+            <p>Customer ID: {{ account.customer_id }}</p>
+
+            <p>Account Type: {{ account.type_id.type_name }}</p>
+
+            <p>Account Number: {{ account.account_number }}</p>
+
+            <p>Balance: ₹{{ account.balance }}</p>
+
+            <p>Status: {{ account.status }}</p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No account details found.</p>
+
+    {% endif %}
+
+</body>
+</html>

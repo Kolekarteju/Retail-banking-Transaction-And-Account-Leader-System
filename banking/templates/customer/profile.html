@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #123b70;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            font-size: 13px;
+            color: #c7d9f0;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #e4edfa;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #245b9d;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #718096;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 850px;
+            box-shadow: 0 4px 18px rgba(20, 50, 90, 0.07);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e8edf5;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #e3efff;
+            color: #174b85;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .profile-header h2 {
+            color: #123b70;
+            margin-bottom: 7px;
+        }
+
+        .profile-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #123b70;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item {
+            background: #f7f9fc;
+            padding: 17px;
+            border-radius: 8px;
+            border: 1px solid #edf0f5;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .detail-item p {
+            color: #263449;
+            font-weight: 600;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #16834b !important;
+            text-transform: capitalize;
+        }
+
+        .role {
+            text-transform: capitalize;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            background: #174b85;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            background: #0e315d;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>Retail Banking</h2>
+        <p class="subtitle">Customer Portal</p>
+
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+        <a href="{% url 'my_account' %}">My Account</a>
+        <a href="{% url 'transfer_money' %}">Transfer Money</a>
+        <a href="{% url 'transaction_history' %}">Transaction History</a>
+        <a href="{% url 'account_ledger' %}">Account Ledger</a>
+        <a href="{% url 'customer_queries' %}">Customer Queries</a>
+        <a href="{% url 'customer_profile' %}" class="active">My Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>My Profile</h1>
+                <p>View your personal and account registration details.</p>
+            </div>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+
+                <div class="avatar">
+                    {{ user.full_name|first|upper }}
+                </div>
+
+                <div>
+                    <h2>{{ user.full_name }}</h2>
+                    <p>Customer Profile</p>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>User ID</label>
+                    <p>{{ user.user_id }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Full Name</label>
+                    <p>{{ user.full_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p>{{ user.email }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <p>{{ user.phone }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>User Role</label>
+                    <p class="role">{{ user.role }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Account Status</label>
+                    <p class="status">{{ user.status }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Registered Date</label>
+                    <p>{{ customer.created_at|date:"d-m-Y" }}</p>
+                </div>
+
+            </div>
+
+            <a href="{% url 'customer_dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+```

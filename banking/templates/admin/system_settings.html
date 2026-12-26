@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - System Settings</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #172554;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        button {
+            padding: 7px 12px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .message {
+            padding: 10px;
+            background: #dcfce7;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>System Settings Management</h2>
+
+        <a href="{% url 'admin_dashboard' %}">
+            Back to Dashboard
+        </a>
+
+        <br><br>
+
+        <a class="add-btn" href="{% url 'admin_add_system_setting' %}">
+            Add New Setting
+        </a>
+
+        <hr>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Setting ID</th>
+                    <th>Setting Key</th>
+                    <th>Setting Value</th>
+                    <th>Updated By</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for setting in settings_details %}
+
+                <tr>
+
+                    <td>{{ setting.setting_id }}</td>
+
+                    <td>{{ setting.setting_key }}</td>
+
+                    <td>{{ setting.setting_value }}</td>
+
+                    <td>{{ setting.updated_by.full_name }}</td>
+
+                    <td>
+
+                        <a href="{% url 'admin_edit_system_setting' setting.setting_id %}">
+                            Edit
+                        </a>
+
+                        |
+
+                        <form method="POST"
+                              action="{% url 'admin_delete_system_setting' setting.setting_id %}"
+                              style="display:inline;">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    onclick="return confirm('Are you sure you want to delete this setting?')">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">No system settings found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

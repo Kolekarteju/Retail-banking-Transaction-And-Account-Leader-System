@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction Details</title>
+</head>
+<body>
+
+    <h1>Transaction Details</h1>
+
+    <a href="{% url 'transaction_history' %}">
+        Back to Transaction History
+    </a>
+
+    <hr>
+
+    <p>Transaction ID: {{ transaction.transaction_id }}</p>
+
+    <p>
+        From Account:
+        {{ transaction.from_account_id.account_number }}
+    </p>
+
+    <p>
+        To Account:
+        {{ transaction.to_account_id.account_number }}
+    </p>
+
+    <p>Transaction Type: {{ transaction.trans_type }}</p>
+
+    <p>Amount: ₹{{ transaction.amount }}</p>
+
+    <p>Status: {{ transaction.status }}</p>
+
+    <p>Description: {{ transaction.description }}</p>
+
+    <p>
+        Date:
+        {{ transaction.trans_date|date:"d-m-Y H:i" }}
+    </p>
+
+</body>
+</html>

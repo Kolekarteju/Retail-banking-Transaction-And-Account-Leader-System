@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transfer Money | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #263449;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #123b70;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2465ad;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #123b70;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #2465ad;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #123b70, #2874c6);
+            color: white;
+            padding: 28px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        .intro p {
+            color: #e3efff;
+            font-size: 15px;
+        }
+
+        .transfer-container {
+            max-width: 750px;
+            background: white;
+            padding: 32px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(20, 50, 90, 0.08);
+        }
+
+        .transfer-container h3 {
+            color: #123b70;
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34445c;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            color: #263449;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2874c6;
+            box-shadow: 0 0 0 3px rgba(40, 116, 198, 0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #a0aabb;
+        }
+
+        .help-text {
+            display: block;
+            color: #8491a5;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .transfer-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #123b70;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .transfer-btn:hover {
+            background: #2465ad;
+        }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            background: #e8f1ff;
+            color: #123b70;
+            border: 1px solid #c9dcf7;
+        }
+
+        .security-note {
+            margin-top: 22px;
+            padding: 15px;
+            background: #f1f6fd;
+            border-radius: 8px;
+            color: #52647c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .transfer-container {
+                padding: 22px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>Retail Banking</h2>
+
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+
+        <a href="{% url 'my_account' %}">My Account</a>
+
+        <a href="{% url 'transfer_money' %}" class="active">
+            Transfer Money
+        </a>
+
+        <a href="{% url 'transaction_history' %}">
+            Transaction History
+        </a>
+
+        <a href="{% url 'account_ledger' %}">
+            Account Ledger
+        </a>
+
+        <a href="{% url 'customer_queries' %}">
+            Customer Queries
+        </a>
+
+        <a href="{% url 'customer_profile' %}">
+            My Profile
+        </a>
+
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>Transfer Money</h1>
+
+            <a href="{% url 'customer_dashboard' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="intro">
+
+            <h2>Secure Money Transfer</h2>
+
+            <p>
+                Transfer money from your bank account to another account
+                using our banking system.
+            </p>
+
+        </div>
+
+
+        <div class="transfer-container">
+
+            <h3>Enter Transfer Details</h3>
+
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label>From Account</label>
+
+                    <select name="from_account_id" required>
+
+                        <option value="">Select Account</option>
+
+                        {% for account in customer_accounts %}
+
+                            <option value="{{ account.account_id }}">
+
+                                {{ account.account_number }} -
+                                ₹{{ account.balance }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <span class="help-text">
+                        Select the account from which you want to transfer money.
+                    </span>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Receiver Account Number</label>
+
+                    <input
+                        type="text"
+                        name="to_account_number"
+                        placeholder="Enter receiver account number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Transfer Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <input
+                        type="text"
+                        name="description"
+                        maxlength="255"
+                        placeholder="Enter transfer description (optional)"
+                    >
+
+                </div>
+
+
+                <button type="submit" class="transfer-btn">
+                    Transfer Money
+                </button>
+
+
+            </form>
+
+
+            <div class="security-note">
+                <strong>Security Reminder:</strong>
+                Please verify the receiver's account number and transfer
+                amount before submitting your transaction.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

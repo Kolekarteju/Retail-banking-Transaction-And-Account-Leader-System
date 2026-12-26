@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Account Details</title>
+</head>
+<body>
+
+    <h1>Customer Account Details</h1>
+
+    <a href="{% url 'bank_accounts' %}">
+        Back to Accounts
+    </a>
+
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <p>Account ID: {{ account.account_id }}</p>
+    <p>Customer ID: {{ account.customer_id }}</p>
+    <p>Account Type: {{ account.type_id.type_name }}</p>
+    <p>Account Number: {{ account.account_number }}</p>
+    <p>Balance: ₹{{ account.balance }}</p>
+    <p>Current Status: {{ account.status }}</p>
+
+    <hr>
+
+    <h2>Update Account Status</h2>
+
+    <form method="POST" action="{% url 'update_account_status' account.account_id %}">
+        {% csrf_token %}
+
+        <label>Select New Status:</label>
+
+        <select name="status" required>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="blocked">Blocked</option>
+        </select>
+
+        <button type="submit">Update Status</button>
+    </form>
+
+</body>
+</html>

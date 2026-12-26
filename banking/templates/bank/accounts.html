@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Accounts | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #123b70;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #c7d9f0;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #e4edfa;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #245b9d;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .topbar p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #174b85, #2868a9);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .welcome-card h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-card p {
+            color: #e1edfa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(20, 50, 90, 0.07);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .table-header h2 {
+            color: #123b70;
+            font-size: 20px;
+        }
+
+        .count {
+            background: #e3efff;
+            color: #174b85;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #edf3fa;
+            color: #174b85;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+            color: #46566d;
+        }
+
+        tr:hover td {
+            background: #f8faff;
+        }
+
+        .account-number {
+            font-weight: bold;
+            color: #174b85;
+        }
+
+        .balance {
+            font-weight: bold;
+            color: #16834b;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #e4f7ed;
+            color: #16834b;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #174b85;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            background: #0e315d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #718096;
+        }
+
+        .empty-state h3 {
+            color: #123b70;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            background: #174b85;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>Retail Banking</h2>
+        <p class="subtitle">Banker Portal</p>
+
+        <a href="{% url 'bank_dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'bank_accounts' %}" class="active">
+            Customer Accounts
+        </a>
+
+        <a href="{% url 'bank_transactions' %}">
+            Transactions
+        </a>
+
+        <a href="{% url 'bank_ledger' %}">
+            Account Ledger
+        </a>
+
+        <a href="{% url 'bank_customer_queries' %}">
+            Customer Queries
+        </a>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Customer Account Management</h1>
+            <p>View and monitor customer banking accounts.</p>
+        </div>
+
+        <div class="welcome-card">
+            <h2>Customer Accounts</h2>
+            <p>
+                Manage customer account information, review balances
+                and check account status from this section.
+            </p>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <h2>Account Records</h2>
+
+                {% if account_details %}
+                    <span class="count">
+                        Total Accounts: {{ account_details|length }}
+                    </span>
+                {% else %}
+                    <span class="count">Total Accounts: 0</span>
+                {% endif %}
+
+            </div>
+
+            {% if account_details %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Account ID</th>
+                            <th>Customer ID</th>
+                            <th>Account Type</th>
+                            <th>Account Number</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for account in account_details %}
+
+                        <tr>
+
+                            <td>{{ account.account_id }}</td>
+
+                            <td>{{ account.customer_id }}</td>
+
+                            <td>{{ account.type_id.type_name }}</td>
+
+                            <td class="account-number">
+                                {{ account.account_number }}
+                            </td>
+
+                            <td class="balance">
+                                ₹{{ account.balance }}
+                            </td>
+
+                            <td>
+                                <span class="status">
+                                    {{ account.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a
+                                    href="{% url 'bank_account_detail' account.account_id %}"
+                                    class="action-btn">
+                                    View Details →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No Customer Accounts Found</h3>
+                <p>There are currently no customer account records available.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <a href="{% url 'bank_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+```

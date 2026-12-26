@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Ledger Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #123c69;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #eaf2fb;
+            color: #123c69;
+            text-align: left;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e6ebf2;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8fafd;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #1769aa;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #77869a;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Account Ledger Management</h1>
+    </header>
+
+    <div class="container">
+
+        <a class="back" href="{% url 'bank_dashboard' %}">
+            ← Back to Dashboard
+        </a>
+
+        <div class="card">
+
+            <h2>Ledger Entries</h2>
+
+            {% if ledger_details %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Ledger ID</th>
+                        <th>Transaction ID</th>
+                        <th>Account ID</th>
+                        <th>Account Number</th>
+                        <th>Entry Type</th>
+                        <th>Amount</th>
+                        <th>Balance After</th>
+                        <th>Entry Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for entry in ledger_details %}
+
+                    <tr>
+
+                        <td>{{ entry.ledger_id }}</td>
+
+                        <td>{{ entry.transaction_id.transaction_id }}</td>
+
+                        <td>{{ entry.account_id.account_id }}</td>
+
+                        <td>{{ entry.account_id.account_number }}</td>
+
+                        <td>{{ entry.entry_type }}</td>
+
+                        <td class="amount">
+                            ₹{{ entry.amount }}
+                        </td>
+
+                        <td class="amount">
+                            ₹{{ entry.balance_after }}
+                        </td>
+
+                        <td>{{ entry.entry_date|date:"d-m-Y H:i" }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <p class="empty">No ledger entries found.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+       

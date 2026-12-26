@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker Dashboard | Retail Banking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #123b70;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            color: #c7d9f0;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #e4edfa;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #245b9d;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #123b70;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .topbar p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #174b85, #2868a9);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-card h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            color: #e1edfa;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #123b70;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .module-card {
+            background: white;
+            padding: 25px;
+            border-radius: 11px;
+            box-shadow: 0 4px 15px rgba(20, 50, 90, 0.06);
+            border: 1px solid #edf0f5;
+            transition: 0.2s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 20px rgba(20, 50, 90, 0.11);
+        }
+
+        .module-icon {
+            width: 48px;
+            height: 48px;
+            background: #e3efff;
+            color: #174b85;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .module-card h3 {
+            color: #123b70;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .module-card p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .module-card a {
+            display: inline-block;
+            background: #174b85;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .module-card a:hover {
+            background: #0e315d;
+        }
+
+        .logout-form {
+            margin-top: 30px;
+        }
+
+        .logout-btn {
+            background: #d9534f;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #bd3834;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .modules {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>Retail Banking</h2>
+        <p class="subtitle">Banker Portal</p>
+
+        <a href="#" class="active">Dashboard</a>
+
+        <a href="{% url 'bank_accounts' %}">
+            Customer Accounts
+        </a>
+
+        <a href="{% url 'bank_transactions' %}">
+            Transactions
+        </a>
+
+        <a href="{% url 'bank_ledger' %}">
+            Account Ledger
+        </a>
+
+        <a href="{% url 'bank_customer_queries' %}">
+            Customer Queries
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Banker Dashboard</h1>
+                <p>Manage customer accounts and banking operations.</p>
+            </div>
+        </div>
+
+        <div class="welcome-card">
+
+            <h2>Welcome, {{ user_name }}</h2>
+
+            <p>
+                Welcome to the Retail Banking Management Portal.
+                Manage customer services and monitor banking activities
+                from one place.
+            </p>
+
+        </div>
+
+        <h2 class="section-title">Banking Operations</h2>
+
+        <div class="modules">
+
+            <div class="module-card">
+                <div class="module-icon">👥</div>
+                <h3>Customer Account Management</h3>
+                <p>
+                    View customer accounts, check account information
+                    and manage account status.
+                </p>
+                <a href="{% url 'bank_accounts' %}">
+                    Manage Accounts →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">💳</div>
+                <h3>Transaction Management</h3>
+                <p>
+                    View banking transactions and monitor
+                    transaction details and status.
+                </p>
+                <a href="{% url 'bank_transactions' %}">
+                    View Transactions →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📒</div>
+                <h3>Account Ledger</h3>
+                <p>
+                    Review account ledger entries and
+                    monitor transaction records.
+                </p>
+                <a href="{% url 'bank_ledger' %}">
+                    View Ledger →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">💬</div>
+                <h3>Customer Query Management</h3>
+                <p>
+                    Review customer queries and
+                    manage their support requests.
+                </p>
+                <a href="{% url 'bank_customer_queries' %}">
+                    Manage Queries →
+                </a>
+            </div>
+
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+```

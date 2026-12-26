@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Account Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #172554;
+        }
+
+        p {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        select, button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .message {
+            background: #e5e7eb;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Account Details</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <p><strong>Account ID:</strong> {{ account.account_id }}</p>
+
+        <p><strong>Customer ID:</strong> {{ account.customer_id }}</p>
+
+        <p><strong>Account Number:</strong> {{ account.account_number }}</p>
+
+        <p><strong>Account Type:</strong> {{ account.type_id.type_name }}</p>
+
+        <p><strong>Balance:</strong> {{ account.balance }}</p>
+
+        <p><strong>Status:</strong> {{ account.status }}</p>
+
+        <h3>Update Account Status</h3>
+
+        <form method="POST"
+              action="{% url 'admin_update_account_status' account.account_id %}">
+
+            {% csrf_token %}
+
+            <select name="status" required>
+
+                <option value="Active"
+                    {% if account.status|lower == 'active' %}selected{% endif %}>
+                    Active
+                </option>
+
+                <option value="Inactive"
+                    {% if account.status|lower == 'inactive' %}selected{% endif %}>
+                    Inactive
+                </option>
+
+                <option value="Blocked"
+                    {% if account.status|lower == 'blocked' %}selected{% endif %}>
+                    Blocked
+                </option>
+
+            </select>
+
+            <button type="submit">Update Status</button>
+
+        </form>
+
+        <p>
+            <a href="{% url 'admin_accounts' %}">
+                Back to All Accounts
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>

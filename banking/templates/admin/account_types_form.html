@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 22px 28px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            margin: 0 0 10px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .form-container h3 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 14px;
+        }
+
+        .helptext {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .error-message {
+            color: #dc2626;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Account Type Management</h2>
+
+        <a href="{% url 'admin_dashboard' %}">
+            ← Back to Admin Dashboard
+        </a>
+    </div>
+
+    <div class="form-container">
+
+        <h3>{{ page_title }}</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <label for="{{ form.type_name.id_for_label }}">
+                Account Type Name
+            </label>
+            {{ form.type_name }}
+            {{ form.type_name.errors }}
+
+            <label for="{{ form.min_balance.id_for_label }}">
+                Minimum Balance (₹)
+            </label>
+            {{ form.min_balance }}
+            {{ form.min_balance.errors }}
+
+            <label for="{{ form.transfer_limit.id_for_label }}">
+                Transfer Limit (₹)
+            </label>
+            {{ form.transfer_limit }}
+            {{ form.transfer_limit.errors }}
+
+            <div class="buttons">
+
+                <button type="submit" class="save-btn">
+                    Save Account Type
+                </button>
+
+                <a href="{% url 'admin_account_types' %}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
