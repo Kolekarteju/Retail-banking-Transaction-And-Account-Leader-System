@@ -1,0 +1,174 @@
+# Retail Banking Transaction and Account Ledger System
+
+A web-based retail banking application developed using **Python, Django,
+and MySQL**. The system provides separate role-based interfaces for
+Admin, Bank staff, and Customers to manage banking operations, accounts,
+transactions, and ledger records.
+
+## Project Overview
+
+The application is designed to organize common retail banking activities
+through a centralized web application. Users access features according
+to their assigned role.
+
+## User Roles and Modules
+
+### 1. Admin
+
+-   View and manage registered users.
+-   Manage account types.
+-   View and manage customer accounts.
+-   Monitor transactions.
+-   View account ledger entries.
+-   Review audit logs.
+-   View and manage customer queries.
+
+### 2. Bank Staff
+
+-   View customer accounts and account details.
+-   Update account status.
+-   View and manage banking transactions.
+-   Access account ledger records.
+-   Review customer queries.
+
+### 3. Customer
+
+-   Register and log in to the application.
+-   View personal account details and balance.
+-   Transfer money.
+-   View transaction history.
+-   View account ledger entries.
+-   Submit customer queries.
+-   View and manage profile details.
+
+## Technology Stack
+
+  Area                  Technology
+  --------------------- -----------------
+  Backend               Python, Django
+  Database              MySQL
+  Frontend              HTML, CSS
+  Database management   MySQL Workbench
+  Version control       Git and GitHub
+
+## Main Application Modules
+
+The project is organized into Django applications for the following
+areas:
+
+-   `login` -- user registration, login, and role-based access.
+-   `account_type` -- account type management.
+-   `accounts` -- customer bank account management.
+-   `transactions` -- money transfer and transaction records.
+-   `ledger_entries` -- account ledger records.
+-   `audit_logs` -- activity and audit records.
+-   `customer_queries` -- customer query submission and management.
+-   `system_settings` -- system-level settings.
+
+## Getting Started
+
+### Prerequisites
+
+Install the following before running the project:
+
+-   Python
+-   Django
+-   MySQL Server
+-   MySQL Workbench (optional, for database management)
+-   Git
+
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/Kolekarteju/Retail-banking-Transaction-And-Account-Leader-System.git
+```
+
+### 2. Open the project folder
+
+``` bash
+cd Retail-banking-Transaction-And-Account-Leader-System
+cd banking
+```
+
+### 3. Create and activate a virtual environment
+
+``` bash
+python -m venv myenv
+```
+
+On Windows:
+
+``` bash
+myenv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+If a `requirements.txt` file is available:
+
+``` bash
+pip install -r requirements.txt
+```
+
+If the project does not yet contain a requirements file, install Django
+and the MySQL driver used by the project, then add the project's
+dependencies to `requirements.txt`.
+
+### 5. Configure the MySQL database
+
+1.  Start your MySQL server.
+2.  Create a database in MySQL Workbench or the MySQL command line.
+3.  Open the Django project's `settings.py` file.
+4.  Update the `DATABASES` configuration with your MySQL database name,
+    username, password, host, and port.
+
+Do not publish real database passwords or secret keys in this
+repository.
+
+### 6. Apply database migrations
+
+``` bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### 7. Run the development server
+
+``` bash
+python manage.py runserver
+```
+
+Open the local development address shown in the terminal (normally
+`http://127.0.0.1:8000/`) in your browser.
+
+## Repository Structure
+
+The GitHub repository contains the `banking/` project directory. Inside
+it are the Django project configuration, application modules, templates,
+and other project files.
+
+## Future Enhancements
+
+-   Add automated tests for banking workflows.
+-   Improve input validation and error handling.
+-   Add reporting and dashboard analytics.
+-   Enhance deployment and production configuration.
+-   Improve documentation with application screenshots.
+
+## Important Security Note
+
+This project is intended for learning and demonstration. Do not use real
+customer information or production banking credentials. Keep database
+passwords, secret keys, and other sensitive configuration out of version
+control.
+
+## Author
+
+**Kolekar Tejaswini**
+
+GitHub: [Kolekarteju](https://github.com/Kolekarteju)
+
+## Repository
+
+[Retail Banking Transaction and Account Ledger
+System](https://github.com/Kolekarteju/Retail-banking-Transaction-And-Account-Leader-System)
